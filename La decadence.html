@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>YOUlaDECAD - La Décadence 🎮</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0e0e10;
+            color: #efeff1;
+            overflow-x: hidden;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+        /* COULEURS TWITCH */
+        :root {
+            --twitch-purple: #9146ff;
+            --twitch-dark: #0e0e10;
+            --twitch-gray: #1f1f23;
+            --twitch-light-gray: #2c2c30;
+            --twitch-white: #efeff1;
+            --twitch-hover: #772ce8;
+        }
+
+        /* SCROLLBAR STYLE */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--twitch-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--twitch-purple);
+            border-radius: 10px;
+        }
+
+        /* HEADER NAVIGATION */
+        .navbar {
+            background: rgba(15, 15, 17, 0.95);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 2px solid var(--twitch-purple);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #9146ff, #b77cff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -1px;
+        }
+        .logo span {
+            font-size: 2rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: var(--twitch-white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--twitch-purple);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        /* HERO SECTION - LA DÉCADENCE */
+        .hero-decadence {
+            min-height: 85vh;
+            background: linear-gradient(145deg, #0a0a0c, #13131a), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" opacity="0.08"><path fill="%239146ff" d="M400,80 L490,200 L610,230 L540,330 L560,450 L400,400 L240,450 L260,330 L190,230 L310,200 Z"/><circle cx="400" cy="400" r="60" fill="none" stroke="%239146ff" stroke-width="2"/></svg>');
+            background-repeat: repeat;
+            background-size: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-bottom: 4px solid #9146ff;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-content {
+            animation: floatGlitch 3s infinite alternate;
+            z-index: 2;
+        }
+        @keyframes floatGlitch {
+            0% { transform: translateY(0px) skew(0deg); text-shadow: 0 0 0 #9146ff;}
+            100% { transform: translateY(-12px) skew(0.5deg); text-shadow: 3px 3px 0 #9146ff40; }
+        }
+        .hero-decadence h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #b77cff, #9146ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        .hero-decadence p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+            background: #00000080;
+            padding: 10px 25px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+        .btn-twitch {
+            display: inline-block;
+            background: var(--twitch-purple);
+            padding: 14px 35px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 30px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+            box-shadow: 0 0 12px #9146ff;
+        }
+        .btn-twitch:hover {
+            background: var(--twitch-hover);
+            transform: scale(1.05);
+            box-shadow: 0 0 22px #9146ff;
+        }
+
+        /* SECTIONS GÉNÉRALES */
+        .section {
+            padding: 70px 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            border-left: 6px solid var(--twitch-purple);
+            display: inline-block;
+            width: auto;
+            padding-left: 20px;
+        }
+        .title-center {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* CARTES MEMES / REFS */
+        .grid-memes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .meme-card {
+            background: var(--twitch-gray);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid #2c2c30;
+            cursor: pointer;
+        }
+        .meme-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: var(--twitch-purple);
+            box-shadow: 0 20px 30px -10px #9146ff40;
+        }
+        .meme-img {
+            background: linear-gradient(145deg, #2c2c30, #1f1f23);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            transition: 0.2s;
+        }
+        .meme-card h3 {
+            font-size: 1.6rem;
+            padding: 20px 20px 5px;
+        }
+        .meme-card p {
+            padding: 0 20px 20px;
+            color: #adadb8;
+        }
+        .badge-ref {
+            background: #9146ff30;
+            display: inline-block;
+            margin: 0 20px 20px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #b77cff;
+        }
+
+        /* HISTOIRE TIMELINE */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .timeline-item {
+            background: var(--twitch-gray);
+            border-radius: 30px;
+            padding: 25px;
+            border-left: 8px solid var(--twitch-purple);
+            transition: 0.2s;
+        }
+        .timeline-item:hover {
+            background: #26262c;
+            transform: translateX(8px);
+        }
+        .timeline-year {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--twitch-purple);
+        }
+
+        /* RÉSEAUX SOCIAUX AVEC LIENS TWITCH/TIKTOK */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+            margin-top: 30px;
+        }
+        .social-card {
+            background: var(--twitch-light-gray);
+            width: 200px;
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 50px;
+            transition: 0.3s;
+            text-decoration: none;
+            color: white;
+        }
+        .social-card i {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .social-card:hover {
+            background: var(--twitch-purple);
+            transform: scale(1.07);
+        }
+        /* fallback icons en texte */
+        .icon-emote {
+            font-size: 3rem;
+        }
+
+        /* GALLERIE PHOTOS STREAMER (style twitch) */
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        .photo-item {
+            background: #1f1f23;
+            border-radius: 28px;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+            transition: 0.3s;
+        }
+        .photo-item:hover {
+            background: #2c2c30;
+        }
+        .photo-placeholder {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(145deg, #3a3a44, #202024);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Animation clignotante pour la ref célèbre */
+        @keyframes glitchText {
+            0% { text-shadow: -2px 0 #ff00c1, 2px 0 #00fff9; opacity: 0.9;}
+            50% { text-shadow: 2px 0 #ff00c1, -2px 0 #00fff9; }
+            100% { text-shadow: 0 0 5px #9146ff; }
+        }
+        .famous-quote {
+            background: #000000aa;
+            backdrop-filter: blur(8px);
+            padding: 35px;
+            border-radius: 60px;
+            text-align: center;
+            margin: 30px 0;
+            font-size: 2rem;
+            font-weight: 800;
+            animation: glitchText 0.8s infinite ease-in-out;
+            border: 1px solid #9146ff;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0a0a0c;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid #9146ff;
+            margin-top: 30px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 780px) {
+            .hero-decadence h1 { font-size: 2.8rem; }
+            .famous-quote { font-size: 1.4rem; }
+            .section-title { font-size: 1.8rem; }
+        }
+
+        /* ANIMATIONS D'APPARITION */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .fade-up {
+            animation: fadeUp 0.7s ease forwards;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo"><span>🔥</span> YOUlaDECAD <span>🎭</span></div>
+        <div class="nav-links">
+            <a href="#accueil" class="active">Accueil / Décadence</a>
+            <a href="#refs">Réfs & Memes</a>
+            <a href="#histoire">Histoire</a>
+            <a href="#reseaux">Réseaux</a>
+            <a href="#medias">Médias</a>
+        </div>
+    </div>
+</nav>
+
+<!-- SECTION ACCUEIL LA DÉCADENCE -->
+<section id="accueil" class="hero-decadence">
+    <div class="hero-content">
+        <h1>🔥 LA DÉCADENCE 🔥</h1>
+        <p>Bienvenue dans l'univers de La decadence aka de la MDPH. Memes, refs, VILLE, nan mais Sami avec tout le respect... Prépare-toi à sombrer.</p>
+        <a href="#refs" class="btn-twitch">⚡ PLONGER DANS LE MONDE INCROYABLE DES TOUCHES⚡</a>
+    </div>
+</section>
+
+<div class="container" style="max-width: 1300px; margin: 0 auto;">
+
+    <!-- Citation culte en evidence -->
+    <div class="famous-quote">
+        "NAN MAIS SAMI AVEC TOUT LE RESPECT... 🗣️ VILLEEEE !!!"
+    </div>
+
+    <!-- SECTION RÉFÉRENCES & MEMES -->
+    <section id="refs" class="section">
+        <div class="title-center">
+            <h2 class="section-title">🎭 RÉFS & MEMES CULTISSIMES</h2>
+        </div>
+        <div class="grid-memes" id="memesContainer">
+            <!-- JS va injecter dynamiquement mais avec fallback direct -->
+        </div>
+    </section>
+
+    <!-- HISTOIRE DU STREAMER -->
+    <section id="histoire" class="section">
+        <div class="title-center">
+            <h2 class="section-title">📖 L'HISTOIRE DE LA DÉCADENCE</h2>
+        </div>
+        <div class="timeline" id="timelineContainer">
+            <!-- timeline dynamique -->
+        </div>
+    </section>
+
+    <!-- RÉSEAUX SOCIAUX AVEC VRAIS LIENS -->
+    <section id="reseaux" class="section">
+        <div class="title-center">
+            <h2 class="section-title">📱 SUIS SA DÉCADENCE SUR LES RÉSEAUX</h2>
+        </div>
+        <div class="social-links" id="socialLinks">
+            <!-- Liens Twitch, TikTok, Twitter, Discord etc -->
+        </div>
+        <p style="text-align: center; margin-top: 30px; opacity:0.7;">Clique sur les réseaux pour suivre Youladecad et ne rien rater des lives mythiques !</p>
+    </section>
+
+    <!-- PHOTOS / CLIPS / MOMENTS FORTS -->
+    <section id="medias" class="section">
+        <div class="title-center">
+            <h2 class="section-title">📸 MOMENTS FORTS & VISUELS</h2>
+        </div>
+        <div class="photos-grid" id="photosGrid">
+            <!-- photos emblématiques -->
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="#" id="randomClipBtn" class="btn-twitch" style="background:#2c2c30;">🎬 VIDÉO ALÉATOIRE TIKTOK / CLIP</a>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>🔥 YOUlaDECAD - La Vrai Décadence 🔥 | Tous les memes et refs appartiennent à la commu | "Nan mais Sami" "VILLE" edition 2025</p>
+    <p> style="margin-top: 8px;">⚡ Rejoins le discord légendaire et partage tes propres refs ⚡</p> 
+	<p> Creer par ragebait man, fidele a la decadence depuis le debut
+</footer>
+
+<script>
+    // ---------- DONNÉES DES MEMES ET RÉFS ----------
+    const memesData = [
+        { title: "NAN MAIS SAMI STP", desc: "Sami stp ecoute avec tout le respect ovsie je la tue", emoji: "🙏🗣️", tag: "#SamiRespect" },
+        { title: "VILLEEE", desc: "LE MAIRE DE LA VILLEEEEEE", emoji: "🏙️🔥", tag: "#VilleMoment" },
+        { title: "LIBERTAAA", desc: "LIBERER LE CHATTTTT", emoji: "🌀", tag: "#Decadence" },
+        { title: "ANECDOTE", desc: "j'ai jeter du caca sur mes voisins Sami", emoji: "👑😂", tag: "#MDPH" },
+        { title: "LULU L'IA", desc: "PLUS DE 5000 bans a son actifs", emoji: "👑🏆", tag: "#LULULEGOAT" }
+    ];
+
+    // HISTOIRE TIMELINE
+    const timelineData = [
+        { year: "2021", text: "Il a rien foutu'." },
+        { year: "2022", text: "Il a rien foutu" },
+        { year: "2023", text: "Ptit prank a la police mais fou tjr rien" },
+        { year: "2024", text: "Il existais deja ? (bon j'avoue y'avais les sa vien d'ou) " },
+        { year: "2025", text: "Tout pars d'un garage fin aout torse nu et debut de LA DECADENCEEEE" }
+    ];
+
+    // RÉSEAUX SOCIAUX (liens réels twitch, tiktok, twitter, discord)
+    const socialData = [
+        { name: "Twitch", url: "https://www.twitch.tv/youladecad", icon: "🎥", color: "#9146ff" },
+        { name: "TikTok", url: "https://www.tiktok.com/@youladecadd?_r=1&_t=ZN-95BLzogLF9q", icon: "📱", color: "#000000" },
+        { name: "Twitter / X", url: "https://tr.ee/D7m-TtVx2K", icon: "🐦", color: "#1DA1F2" },
+        { name: "Discord", url: "https://discord.gg/youladecad", icon: "💬", color: "#5865F2" },
+        { name: "Instagram", url: "https://tr.ee/5UOBu_Pl2O", icon: "📸", color: "#E4405F" }
+    ];
+
+    // Photos ou moments marquants (images fictives mais avec emojis et thèmes)
+    const mediaMoments = [
+        { title: "Radio", desc: "les meilleurs lives (dedicace a lulu qui charbonne face aux touchés)", emoji: "🏙️🔊" },
+        { title: "Le ptit cu de Sami", desc: "sami range moi ce cu moule", emoji: "👀🙏" },
+        { title: "Décadence IRL", desc: "Rencontre avec les viewers", emoji: "🤝🔥" },
+        { title: "Clips tiktoks", desc: "Les Unpopulars et les Tu préfères mettent à l'abris", emoji: "📈🎬" }
+    ];
+
+    // LIENS VERS DES TIKTOK / TWITCH EXEMPLES (URLs réelles de ses contenus)
+    const tiktokClips = [
+        "https://www.tiktok.com/@rediff2clipp_fr/video/7564165260731600131?is_from_webapp=1&sender_device=pc&web_id=7568980602221872662",
+        "https://www.tiktok.com/@zeyro212/video/7565815602879663382?is_from_webapp=1&sender_device=pc&web_id=7568980602221872662",
+        "https://www.tiktok.com/@clip2ladecadence/video/7564188847517617430?is_from_webapp=1&sender_device=pc&web_id=7568980602221872662",
+        "https://www.tiktok.com/@clip2twitchdeyou/video/7571227973605444886?is_from_webapp=1&sender_device=pc&web_id=7568980602221872662"
+    ];
+
+    // Fonction pour générer les cartes memes
+    function loadMemes() {
+        const container = document.getElementById("memesContainer");
+        if (!container) return;
+        container.innerHTML = "";
+        memesData.forEach(meme => {
+            const card = document.createElement("div");
+            card.className = "meme-card";
+            card.innerHTML = `
+                <div class="meme-img">${meme.emoji}</div>
+                <h3>${meme.title}</h3>
+                <p>${meme.desc}</p>
+                <div class="badge-ref">${meme.tag}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function loadTimeline() {
+        const timelineContainer = document.getElementById("timelineContainer");
+        if (!timelineContainer) return;
+        timelineContainer.innerHTML = "";
+        timelineData.forEach(event => {
+            const item = document.createElement("div");
+            item.className = "timeline-item";
+            item.innerHTML = `<div class="timeline-year">📅 ${event.year}</div><div>${event.text}</div>`;
+            timelineContainer.appendChild(item);
+        });
+    }
+
+    function loadSocialLinks() {
+        const socialContainer = document.getElementById("socialLinks");
+        if (!socialContainer) return;
+        socialContainer.innerHTML = "";
+        socialData.forEach(social => {
+            const link = document.createElement("a");
+            link.href = social.url;
+            link.target = "_blank";
+            link.className = "social-card";
+            link.style.background = "#1f1f23";
+            link.innerHTML = `<div class="icon-emote">${social.icon}</div><strong>${social.name}</strong><p style="font-size:0.75rem; margin-top:8px;">Suivre →</p>`;
+            link.addEventListener("mouseenter", () => link.style.background = social.color + "cc");
+            link.addEventListener("mouseleave", () => link.style.background = "#1f1f23");
+            socialContainer.appendChild(link);
+        });
+    }
+
+    function loadMediaMoments() {
+        const grid = document.getElementById("photosGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        mediaMoments.forEach(media => {
+            const item = document.createElement("div");
+            item.className = "photo-item";
+            item.innerHTML = `
+                <div class="photo-placeholder">${media.emoji}</div>
+                <h4>${media.title}</h4>
+                <p>${media.desc}</p>
+            `;
+            grid.appendChild(item);
+        });
+    }
+
+    // Ouverture random TikTok / twitch clip
+    function setupRandomClip() {
+        const btn = document.getElementById("randomClipBtn");
+        if (!btn) return;
+        btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            const randomIndex = Math.floor(Math.random() * tiktokClips.length);
+            const randomUrl = tiktokClips[randomIndex];
+            window.open(randomUrl, "_blank");
+        });
+    }
+
+    // Effet d'animation au scroll (fade up sur sections)
+    function addScrollAnimations() {
+        const sections = document.querySelectorAll(".section, .famous-quote, .timeline-item, .meme-card, .social-card, .photo-item");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("fade-up");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        sections.forEach(section => {
+            section.style.opacity = "0";
+            observer.observe(section);
+        });
+        // petite correction pour que les éléments apparaissent
+        const style = document.createElement('style');
+        style.innerHTML = `.fade-up { opacity: 1 !important; } .section, .famous-quote, .timeline-item, .meme-card, .social-card, .photo-item { transition: opacity 0.6s ease, transform 0.5s; }`;
+        document.head.appendChild(style);
+    }
+
+    // Ajout d'une ref audio-like vibe? mais pas d'audio automatique, animation sur la citation célèbre
+    function addFamousQuoteHover() {
+        const quoteDiv = document.querySelector(".famous-quote");
+        if (quoteDiv) {
+            quoteDiv.addEventListener("click", () => {
+                quoteDiv.style.transform = "scale(1.02)";
+                setTimeout(() => { quoteDiv.style.transform = "scale(1)"; }, 200);
+                // effet psychologique
+                const messages = ["NAN MAIS SAMI", "VILLEEEE", "AVEC TOUT LE RESPECT", "ENCORE LA DÉCADENCE"];
+                const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                quoteDiv.innerText = `"${randomMsg} !!!" 🎙️`;
+                setTimeout(() => {
+                    quoteDiv.innerText = `"NAN MAIS SAMI AVEC TOUT LE RESPECT... 🗣️ VILLEEEE !!!"`;
+                }, 1800);
+            });
+        }
+    }
+
+    // Navigation active + smooth scroll
+    function setupSmoothScroll() {
+        const links = document.querySelectorAll(".nav-links a");
+        links.forEach(link => {
+            link.addEventListener("click", function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute("href").substring(1);
+                const target = document.getElementById(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: "smooth", block: "start" });
+                    links.forEach(l => l.classList.remove("active"));
+                    this.classList.add("active");
+                }
+            });
+        });
+    }
+
+    // Effet de texte dégradé dynamique sur le hero + ref interactives supplémentaires: ajouter une petite flèche
+    function addExtraDecadence() {
+        const heroTitle = document.querySelector(".hero-decadence h1");
+        if(heroTitle){
+            setInterval(() => {
+                heroTitle.style.textShadow = `2px 2px 0px ${Math.random() > 0.5 ? '#9146ff' : '#ff66cc'}`;
+            }, 800);
+        }
+    }
+
+    // Lancer tout
+    function init() {
+        loadMemes();
+        loadTimeline();
+        loadSocialLinks();
+        loadMediaMoments();
+        setupRandomClip();
+        addScrollAnimations();
+        addFamousQuoteHover();
+        setupSmoothScroll();
+        addExtraDecadence();
+        // petit bonus: intégrer un tooltip sur les réseaux
+        console.log("🔥 LA DÉCADENCE EST LANCÉE - Bienvenue chez Youladecad !");
+    }   
+
+    init();
+</script>
+</body>
+</html>
